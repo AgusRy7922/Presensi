@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#1e40af">
+  <title>Portal Administrasi Guru Digital - SMK Negeri 2 Wonogiri</title>
+  <link rel="icon" type="image/png" href="assets/img/logo_smkn2_wonogiri.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- SIDEBAR NAVIGATION (SESUAI SCREENSHOT RESMI) -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="assets/img/logo_smkn2_wonogiri.png" class="school-logo-img" alt="Logo SMKN 2 Wonogiri">
+      <div class="sidebar-brand">
+        <h1>AGENDA GURU</h1>
+        <div class="brand-pill">SMKN 2 WONOGIRI</div>
+      </div>
+      <button class="sidebar-close-btn" onclick="closeSidebarMobile()" aria-label="Tutup Menu">&times;</button>
+    </div>
+
+    <!-- MENU NAVIGATION UTAMA -->
+    <ul class="sidebar-menu">
+      <li>
+        <a class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Dashboard Utama</span>
+        </a>
+      </li>
+      <li>
+        <a class="nav-item" data-tab="jadwal" onclick="switchTab('jadwal')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span>Jadwal Mengajar</span>
+        </a>
+      </li>
+
+      <!-- SECTION: KELAS & HARI MENGAJAR -->
+      <li class="menu-section-label">KELAS & HARI MENGAJAR</li>
+
+      <!-- 1. SENIN: XII TKR A -->
+      <li class="menu-has-submenu open" id="menuClass_XIITKRA">
+        <a class="nav-item nav-parent" id="navParent_XIITKRA" onclick="onClassHeaderClick(event, 'XIITKRA')">
+          <div class="menu-class-title">
+            <span class="day-badge day-senin">Senin</span>
+            <span class="class-title-text" title="XII TKR A - KK Sasis TKR">XII TKR A</span>
+          </div>
+          <svg class="chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <ul class="nav-submenu">
+          <li>
+            <a class="submenu-item" id="subitem_presensi_XIITKRA" onclick="openClassAttendance('XIITKRA')">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+              <span>Presensi Siswa</span>
+            </a>
+          </li>
+          <li>
+            <a class="submenu-item" id="subitem_nilai_XIITKRA" onclick="openClassGrades('XIITKRA')">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              <span>Daftar Nilai</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <!-- 2. SELASA: XI TKR B -->
+      <li class="menu-has-submenu open" id="menuClass_XITKRB">
+        <a class="nav-item nav-parent" id="navParent_XITKRB" onclick="onClassHeaderClick(event, 'XITKRB')">
+          <div class="menu-class-title">
+            <span class="day-badge day-selasa">Selasa</span>
+            <span class="class-title-text" title="XI TKR B - KIK TKR">XI TKR B</span>
+          </div>
+          <svg class="chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <ul class="nav-submenu">
+          <li>
+            <a class="submenu-item" id="subitem_presensi_XITKRB" onclick="openClassAttendance('XITKRB')">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+              <span>Presensi Siswa</span>
+            </a>
+          </li>
+          <li>
+            <a class="submenu-item" id="subitem_nilai_XITKRB" onclick="openClassGrades('XITKRB')">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              <span>Daftar Nilai</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <!-- 3. RABU: XII TKR B (KIK) -->
+      <li class="menu-has-submenu open" id="menuClass_XIITKRB_KIK">
+        <a class="nav-item nav-parent" id="navParent_XIITKRB_KIK" onclick="onClassHeaderClick(event, 'XIITKRB_KIK')">
+          <div class="menu-class-title">
+            <span class="day-badge day-rabu">Rabu</span>
+            <span class="class-title-text" title="XII TKR B (KIK) - KIK EMS">XII TKR B (KIK)</span>
+          </div>
+          <svg class="chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <ul class="nav-submenu">
+          <li>
+            <a class="submenu-item" id="subitem_presensi_XIITKRB_KIK" onclick="openClassAttendance('XIITKRB_KIK')">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+              <span>Presensi Siswa</span>
+            </a>
+          </li>
+          <li>
+            <a class="submenu-item" id="subitem_nilai_XIITKRB_KIK" onclick="openClassGrades('XIITKRB_KIK')">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              <span>Daftar Nilai</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <!-- 4. KAMIS: XII TKR B (Engine) -->
+      <li class="menu-has-submenu open" id="menuClass_XIITKRB_ENG">
+        <a class="nav-item nav-parent" id="navParent_XIITKRB_ENG" onclick="onClassHeaderClick(event, 'XIITKRB_ENG')">
+          <div class="menu-class-title">
+            <span class="day-badge day-kamis">Kamis</span>
+            <span class="class-title-text" title="XII TKR B (Engine) - KK Engine TKR">XII TKR B (Engine)</span>
+          </div>
+          <svg class="chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <ul class="nav-submenu">
+          <li>
+            <a class="submenu-item" id="subitem_presensi_XIITKRB_ENG" onclick="openClassAttendance('XIITKRB_ENG')">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+              <span>Presensi Siswa</span>
+            </a>
+          </li>
+          <li>
+            <a class="submenu-item" id="subitem_nilai_XIITKRB_ENG" onclick="openClassGrades('XIITKRB_ENG')">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              <span>Daftar Nilai</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <!-- SECTION: TUGAS TAMBAHAN & BIMBINGAN -->
+      <li class="menu-section-label">TUGAS TAMBAHAN & BIMBINGAN</li>
+      <li>
+        <a class="nav-item" data-tab="wali_kelas" onclick="switchTab('wali_kelas')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0v6"/></svg>
+          <span>Wali Kelas (XII TKRB)</span>
+        </a>
+      </li>
+      <li>
+        <a class="nav-item" data-tab="guru_wali" onclick="switchTab('guru_wali')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          <span>Guru Wali (Mentoring)</span>
+        </a>
+      </li>
+
+      <!-- SECTION: ADMINISTRASI & JURNAL -->
+      <li class="menu-section-label">ADMINISTRASI & JURNAL</li>
+      <li>
+        <a class="nav-item" data-tab="agenda" onclick="switchTab('agenda')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>Jurnal Mengajar Harian</span>
+        </a>
+      </li>
+      <li>
+        <a class="nav-item" data-tab="tindak_lanjut" onclick="switchTab('tindak_lanjut')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          <span>Tindak Lanjut & Remedial</span>
+        </a>
+      </li>
+      <li>
+        <a class="nav-item" data-tab="siswa" onclick="switchTab('siswa')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <span>Database Siswa (141 Siswa)</span>
+        </a>
+      </li>
+      <li>
+        <a class="nav-item" data-tab="agenda_harian" onclick="switchTab('agenda_harian')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+          <span>Agenda & Tugas Harian</span>
+        </a>
+      </li>
+
+      <!-- SECTION: PUSAT LAPORAN & CETAK -->
+      <li class="menu-section-label">PUSAT LAPORAN & CETAK</li>
+      <li>
+        <a class="nav-item" data-tab="laporan" onclick="switchTab('laporan')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          <span>Laporan & Cetak Resmi</span>
+        </a>
+      </li>
+
+      <!-- SECTION: SISTEM & CADANGAN -->
+      <li class="menu-section-label">SISTEM & CADANGAN</li>
+      <li>
+        <a class="nav-item" data-tab="profil" onclick="switchTab('profil')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>Pengaturan & Profil</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- SIDEBAR FOOTER -->
+    <div class="sidebar-footer">
+      <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        Mode Gelap
+      </button>
+      <button class="reset-btn" onclick="confirmResetAll()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        Reset Data Asli
+      </button>
+    </div>
+  </aside>
+
+  <!-- SIDEBAR BACKDROP FOR MOBILE -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebarMobile()"></div>
+
+  <!-- MAIN WRAPPER -->
+  <div class="main-wrapper">
+    <!-- TOPBAR (SESUAI SCREENSHOT RESMI) -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+          <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <div class="topbar-school-brand">
+          <img src="assets/img/logo_smkn2_wonogiri.png" class="topbar-school-logo" alt="Logo SMK">
+          <div>
+            <div class="topbar-school-title">SMK N 2 WONOGIRI <span style="font-weight:normal;color:var(--text-muted);">| TP 2026/2027 • Ganjil</span></div>
+          </div>
+        </div>
+
+        <div class="pill-date" id="topbarLiveDate">Senin, 1 November 2026</div>
+        <div class="pill-clock" id="topbarLiveClock">07:15:00 WIB</div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="save-status-badge">
+          <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+          Semua perubahan tersimpan
+        </div>
+
+        <!-- PROFILE WIDGET (AR) -->
+        <div class="user-profile-box" onclick="switchTab('profil')" title="Buka Pengaturan & Profil">
+          <div class="user-avatar-badge" id="profileInitials">AR</div>
+          <div>
+            <div class="user-name" id="profileTeacherName">Agus Riyanto, S.Pd., M.Pd.</div>
+            <div class="user-nip" id="profileTeacherNip">NIP. 19780512 200604 1 012</div>
+          </div>
+        </div>
+
+        <!-- TOMBOL KUNCI / LOGOUT -->
+        <button class="btn-lock" onclick="lockApplication()" title="Kunci Aplikasi / Logout">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          <span>Kunci</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT VIEW -->
+    <main class="content-container" id="mainContent">
+      <!-- Konten dimuat secara dinamis oleh app.js -->
+    </main>
+  </div>
+
+  <!-- LOGIN OVERLAY AUTHENTICATION -->
+  <div class="login-overlay hidden" id="loginOverlay">
+    <div class="login-card">
+      <div class="login-card-header">
+        <img src="assets/img/logo_smkn2_wonogiri.png" class="login-school-logo" alt="Logo SMK">
+        <h2>PORTAL AGENDA GURU DIGITAL</h2>
+        <p>SMK NEGERI 2 WONOGIRI • TP 2026/2027</p>
+      </div>
+      <div class="login-card-body">
+        <div class="login-teacher-preview">
+          <img src="assets/img/foto_guru.jpg" class="login-teacher-avatar" alt="Foto Guru">
+          <div>
+            <div class="login-teacher-name" id="loginPreviewTeacherName">Agus Riyanto, S.Pd., M.Pd.</div>
+            <div class="login-teacher-nip" id="loginPreviewTeacherNip">NIP. 19780512 200604 1 012</div>
+            <div class="login-teacher-role">Guru Pengampu & Wali Kelas XII TKR B</div>
+          </div>
+        </div>
+
+        <div class="login-error-msg" id="loginErrorMsg">
+          ⚠️ Password salah. Silakan coba lagi (Password guru: 123).
+        </div>
+
+        <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+          <div class="form-group" style="margin-bottom:14px;">
+            <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px;">Pengguna / Guru:</label>
+            <input type="text" id="loginUsername" class="form-control" value="Agus Riyanto, S.Pd., M.Pd." readonly style="background:var(--border-subtle);font-weight:600;">
+          </div>
+
+          <div class="form-group" style="margin-bottom:12px;">
+            <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px;">Kata Sandi / Password Guru:</label>
+            <div class="login-password-field">
+              <input type="password" id="loginPassword" class="form-control" placeholder="Ketik kata sandi guru..." autofocus required autocomplete="current-password">
+              <button type="button" class="login-toggle-eye" onclick="togglePasswordVisibility()" aria-label="Lihat Password">
+                <svg id="eyeIcon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="login-hint-badge">
+            <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>Password Guru: <strong>123</strong></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:18px;padding:12px;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+            <span>Masuk ke Dashboard</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL OVERLAY -->
+  <div class="modal-overlay" id="modalOverlay"></div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- PRINT SECTION FOR OFFICIAL LETTERS & REPORTS -->
+  <div class="print-only" id="printSection"></div>
+
+  <!-- MOBILE BOTTOM NAVIGATION (KHUSUS HP ANDROID / SMARTPHONE) -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav">
+    <button class="mobile-nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      <span>Dashboard</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="jadwal" onclick="switchTab('jadwal')">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+      <span>Jadwal</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="presensi" onclick="openClassAttendance(selectedClass)">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+      <span>Presensi</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="nilai" onclick="openClassGrades(selectedClass)">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+      <span>Nilai</span>
+    </button>
+    <button class="mobile-nav-btn" id="mobileMenuBtn" onclick="toggleSidebarMobile()">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span>Menu</span>
+    </button>
+  </nav>
+
+  <!-- SCRIPTS -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/export.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
